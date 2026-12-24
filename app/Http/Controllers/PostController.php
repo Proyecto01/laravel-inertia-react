@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\Post;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Inertia\Response;
 use Inertia\Inertia;
@@ -13,14 +14,14 @@ class PostController extends Controller
     public function index(): Response
     {
         return Inertia::render('posts/index', [
-            'posts' => Post::latest()->get(),
+            'posts' => Post::with('user')->latest()->get(),
         ]);
     }
 
     public function show(string $id): Response
     {
         return Inertia::render('posts/show', [
-            'post' => Post::findOrFail($id),
+            'post' => Post::with('user')->findOrFail($id),
         ]);
     }
 
@@ -36,10 +37,13 @@ class PostController extends Controller
             'body' => 'required|string',
         ]);
 
-        Post::create($validated);
+        Post::create([
+            ...$validated,
+            'user_id' => User::inRandomOrder()->first()->id  //auth()->id(),
+        ]);
 
         return Inertia::render('posts/index', [
-            'posts' => Post::latest()->get(),
+            'posts' => Post::with('user')->latest()->get(),
         ]);
     }
 }
