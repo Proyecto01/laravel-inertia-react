@@ -24,6 +24,9 @@ export default function PostsIndex({ posts }: PostIndexProps) {
                                         {post.title}
                                     </Link>
                                 </h2>
+                                <p className="text-gray-500 text-sm mb-2">
+                                    By {post.user.name} on {new Date(post.created_at).toLocaleDateString()}
+                                </p>
                                 <p className="text-gray-600">
                                     {post.body.substring(0, 200)}
                                     {post.body.length > 200 && '...'}

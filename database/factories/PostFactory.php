@@ -23,6 +23,7 @@ class PostFactory extends Factory
         return [
             'title' => $this->faker->sentence,
             'body' => $this->faker->text(1600),
+            'user_id' => \App\Models\User::factory(),
         ];
     }
 }
